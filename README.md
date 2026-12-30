@@ -2,7 +2,7 @@
 
 [![PRP failover + App UDP benchmark](https://github.com/arthur-r-oliveira/prp-on-openshift/actions/workflows/prp-continuous.yml/badge.svg)](https://github.com/arthur-r-oliveira/prp-on-openshift/actions/workflows/prp-continuous.yml)
 
-**[Test health dashboard](https://arthur-r-oliveira.github.io/ocp-abi-local-sno/)** - pass rate per test type and per run, rebuilt after every CI run.
+**[Test health dashboard](https://arthur-r-oliveira.github.io/prp-on-openshift/)** - pass rate per test type and per run, rebuilt after every CI run.
 
 Deploys **Single Node OpenShift** on a KVM/libvirt host via the agent-based
 installer, in three topologies selected by one Ansible var - from a plain
@@ -121,6 +121,8 @@ in an env file outside the repo:
 # e.g. /root/prp-lab.env on the bastion - never committed
 export KUBECONFIG_A=/root/.kube/prp-a.kubeconfig KUBECONFIG_B=/root/.kube/prp-b.kubeconfig
 export NODE_A_HOSTNAME=<oc get nodes, cluster A> NODE_B_HOSTNAME=<cluster B>
+export NODE_A_NAME=$NODE_A_HOSTNAME NODE_B_NAME=$NODE_B_HOSTNAME  # bench checks pod placement against these
+export NODE_A_IP=<node A IP> NODE_B_IP=<node B IP>  # bench polls http://$NODE_B_IP:8080 from the runner
 export PRP_PORT1=<NIC on LAN A> PRP_PORT2=<NIC on LAN B>
 export PRP_LAN_A_IFACE=<NIC on LAN A> PRP_LAN_B_IFACE=<NIC on LAN B>
 export NODE_EXEC=oc-debug   # node access via `oc debug node/...` instead of ssh
@@ -241,7 +243,7 @@ separate workflow (`.github/workflows/prp-bench.yml`), so a benchmark
 regression is visible on its own instead of as one line inside a two-hour
 run, and so it can be re-run against the live clusters without wiping them.
 Every suite's history is charted at
-**[the test health dashboard](https://arthur-r-oliveira.github.io/ocp-abi-local-sno/)**.
+**[the test health dashboard](https://arthur-r-oliveira.github.io/prp-on-openshift/)**.
 The lab is ephemeral and GitHub artifacts expire after 90 days, so for
 sharing on Slack or attaching to Jira, build an offline snapshot: one HTML
 file with every run's logs and JUnit embedded, readable with no lab or
