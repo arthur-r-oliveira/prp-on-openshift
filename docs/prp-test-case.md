@@ -552,7 +552,7 @@ In CI these are three separate workflows, so each reports as its own suite:
 | `prp-bench.yml` | after the matrix, + manual | the UDP benchmark (rate/duration/payload are inputs) |
 
 Historical pass rates per test and per run:
-**https://arthur-r-oliveira.github.io/ocp-abi-local-sno/**
+**https://arthur-r-oliveira.github.io/prp-on-openshift/**
 
 ### Manual sanity checks
 
